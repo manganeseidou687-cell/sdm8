@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Sunu Nata - Gestion Tontine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f0f2f5 0%, #e8ecf1 100%);
+            padding: 12px;
+            color: #1a2c3e;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header responsive */
+        #adminHeader {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 480px) {
+            #adminHeader {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            body {
+                padding: 16px;
+            }
+        }
+
+        /* Navigation tabs responsive */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            background: white;
+            padding: 6px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 8px;
+            z-index: 20;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            background: transparent;
+            border: none;
+            color: #3a5a78;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 480px) {
+            .nav-btn {
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .nav-btn {
+                font-size: 0.95rem;
+                padding: 12px 16px;
+            }
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+            box-shadow: 0 2px 8px rgba(31,110,67,0.3);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Cards responsive */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                padding: 24px 28px;
+                margin-bottom: 20px;
+            }
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0b3b2f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Stats grid responsive */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid {
+                gap: 16px;
+            }
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            border-radius: 20px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid #e2edf2;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1f6e43;
+            word-break: break-word;
+        }
+
+        @media (min-width: 480px) {
+            .stat-value {
+                font-size: 2rem;
+            }
+            .stat-card {
+                padding: 20px;
+            }
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #7c8ba0;
+            margin-top: 6px;
+        }
+
+        @media (min-width: 480px) {
+            .stat-label {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Member row responsive */
+        .member-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid #e2edf2;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 480px) {
+            .member-row {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 20px;
+                border-radius: 60px;
+            }
+        }
+
+        .member-info {
+            flex: 2;
+        }
+
+        .member-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .member-phone {
+            font-size: 0.75rem;
+            color: #7c8ba0;
+            margin-top: 4px;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+
+        @media (min-width: 480px) {
+            .member-actions {
+                justify-content: flex-end;
+            }
+        }
+
+        .delete-btn, .details-btn, .add-btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delete-btn {
+            background: #fff0ee;
+            color: #bc4742;
+        }
+
+        .details-btn {
+            background: #eef2f9;
+            color: #1f6e43;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        /* Form rows responsive */
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 480px) {
+            .form-row {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        input, select {
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 2px solid #e2edf2;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        @media (min-width: 480px) {
+            input, select {
+                width: auto;
+                flex: 1;
+            }
+        }
+
+        button {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        /* Search bar responsive */
+        .search-filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .search-filter-bar {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .search-box {
+            flex: 2;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 42px;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f0f4f8;
+            color: #3a5a78;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        /* Payment table responsive */
+        .payment-table {
+            margin-top: 12px;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+
+        .payment-header, .payment-line {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 12px 16px;
+        }
+
+        @media (min-width: 480px) {
+            .payment-header, .payment-line {
+                grid-template-columns: 2fr 1.5fr 1fr;
+                gap: 12px;
+                align-items: center;
+            }
+        }
+
+        .payment-header {
+            background: #eef2f5;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .payment-line {
+            border-bottom: 1px solid #e9edf2;
+            background: white;
+        }
+
+        .pay-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-paid, .btn-unpaid {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+        }
+
+        .btn-paid { background: #1f6e43; }
+        .btn-unpaid { background: #bc4742; }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .status-paid { background: #dff0e5; color: #1f6e43; }
+        .status-unpaid { background: #ffe0db; color: #bc4742; }
+
+        /* Year filter responsive */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .year-filter {
+            background: #f0f4f8;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            font-size: 0.8rem;
+        }
+
+        .year-filter.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        /* Stats bar responsive */
+        .stats-filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .stats-filter-bar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+        }
+
+        .stats-filter-btn {
+            background: #f0f4f8;
+            color: #3a5a78;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-filter-btn.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        .stats-period-select {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 2px solid #e2edf2;
+            background: white;
+            font-weight: 500;
+        }
+
+        .stats-search-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .stats-search-bar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+        }
+
+        .stats-search-box {
+            flex: 2;
+            position: relative;
+        }
+
+        .stats-search-box input {
+            width: 100%;
+            padding-left: 40px;
+        }
+
+        .stats-search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .sort-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            background: #f0f4f8;
+            color: #3a5a78;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        @media (min-width: 480px) {
+            .sort-btn {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .sort-btn.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        /* Ranking container responsive */
+        .ranking-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .ranking-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .ranking-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 16px;
+        }
+
+        .ranking-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1f6e43;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Modal responsive */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 95%;
+            width: 700px;
+            border-radius: 28px;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 16px;
+        }
+
+        @media (min-width: 480px) {
+            .modal-content {
+                padding: 24px;
+                margin: 0;
+            }
+        }
+
+        /* Year nav responsive */
+        .year-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .year-nav button {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Login modal responsive */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            margin: 16px;
+        }
+
+        @media (min-width: 480px) {
+            .login-card {
+                padding: 40px 32px;
+            }
+        }
+
+        .login-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+        }
+
+        .password-container {
+            position: relative;
+            margin: 12px 0;
+        }
+
+        .password-container input {
+            width: 100%;
+            padding: 12px 45px 12px 16px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        /* Pagination responsive */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            background: #f0f4f8;
+            color: #3a5a78;
+            padding: 8px 12px;
+            min-width: 36px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Utility classes */
+        .small-text { font-size: 0.7rem; color: #7c8ba0; }
+        @media (min-width: 480px) {
+            .small-text { font-size: 0.75rem; }
+        }
+
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 12px; }
+        .mb-2 { margin-bottom: 12px; }
+
+        .admin-only { display: none; }
+        .admin-only.visible { display: block; }
+        .admin-only-inline { display: none; }
+        .admin-only-inline.visible { display: inline-block; }
+
+        .sync-status {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #1f6e43;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        @media (min-width: 480px) {
+            .sync-status {
+                bottom: 20px;
+                right: 20px;
+                padding: 8px 16px;
+                font-size: 0.75rem;
+            }
+        }
+
+        .badge-warning {
+            background: #ffe0db;
+            color: #e67e22;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+
+        .result-count {
+            font-size: 0.8rem;
+            color: #7c8ba0;
+            margin-bottom: 12px;
+        }
+
+        .info-message {
+            background: linear-gradient(135deg, #e3f2fd, #bbdef5);
+            color: #1565c0;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .filter-indicator {
+            background: #eef2f5;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-stats-filter {
+            background: #7c8ba0;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            border-radius: 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .month-section {
+            margin-bottom: 16px;
+            border: 1px solid #e2edf2;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .month-header {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .month-header.collapsed {
+            background: #7c8ba0;
+        }
+
+        .month-content {
+            padding: 8px 0;
+        }
+
+        .month-content.collapsed {
+            display: none;
+        }
+
+        .weekday-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        @media (min-width: 480px) {
+            .weekday-item {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .debtor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2edf2;
+        }
+
+        .debtor-amount {
+            font-weight: 700;
+            color: #e67e22;
+        }
+
+        hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #e2edf2;
+        }
+
+        /* Touch-friendly button sizes */
+        button, .nav-btn, .filter-btn, .sort-btn, .page-btn, .year-filter {
+            min-height: 44px;
+        }
+
+        @media (max-width: 380px) {
+            .nav-btn {
+                font-size: 0.7rem;
+                padding: 8px 4px;
+            }
+            .stat-value {
+                font-size: 1.3rem;
+            }
+            .card {
+                padding: 16px 12px;
+            }
+        }
+
+        .admin-badge, .visitor-badge {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #1f6e43, #2d8a55);
+            color: white;
+        }
+
+        .visitor-badge {
+            background: linear-gradient(135deg, #7c8ba0, #95a5a6);
+            color: white;
+        }
+
+        .logout-btn, .login-btn-header {
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .logout-btn {
+            background: #e67e22;
+            color: white;
+        }
+
+        .login-btn-header {
+            background: #1f6e43;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div id="adminHeader">
+        <div id="userInfo"></div>
+        <div id="headerButtons" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="exportAllPdfBtn" class="export-btn" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">📄 Exporter PDF</button>
+            <button id="showLoginBtnHeader" class="login-btn-header hidden">🔐 Connexion</button>
+            <button id="logoutBtn" class="logout-btn hidden">🚪 Déconnexion</button>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-btn active" data-page="home">🏠 Accueil</button>
+        <button class="nav-btn" data-page="members">👥 Membres</button>
+        <button class="nav-btn" data-page="sessions">📆 Sessions</button>
+        <button class="nav-btn" data-page="stats">📊 Stats</button>
+    </div>
+
+    <div id="home" class="page active-page">
+        <div class="card">
+            <h2>🏦 Sunu Nata <span style="background:linear-gradient(135deg,#1f6e43,#2d8a55);color:white;padding:4px 12px;border-radius:20px;font-size:0.7rem;">2024-2031</span></h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="homeTotalMoney">0</div><div class="stat-label">Total collecté (FCFA)</div></div>
+                <div class="stat-card"><div class="stat-value" id="homeMembersCount">0</div><div class="stat-label">Membres</div></div>
+                <div class="stat-card"><div class="stat-value" id="homeSessionsCount">0</div><div class="stat-label">Sessions</div></div>
+            </div>
+            <div class="small-text text-center mt-2">☁️ Données synchronisées</div>
+        </div>
+    </div>
+
+    <div id="members" class="page">
+        <div class="card">
+            <h2>👥 Membres</h2>
+            
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <input type="text" id="searchMemberInput" placeholder="Rechercher nom, prénom ou téléphone...">
+                </div>
+                <div class="filter-group">
+                    <button id="sortAZBtn" class="filter-btn active">A → Z</button>
+                    <button id="SortZABtn" class="filter-btn">Z → A</button>
+                </div>
+            </div>
+            
+            <div id="membersListContainer">
+                <div id="membersList"><div class="text-center">Chargement...</div></div>
+                <div id="pagination" class="pagination"></div>
+            </div>
+            
+            <div id="addMemberForm" class="admin-only">
+                <div class="info-message">🔐 Mode Admin : Ajouter des membres</div>
+                <div class="form-row">
+                    <input type="text" id="memberNom" placeholder="Nom *">
+                    <input type="text" id="memberPrenom" placeholder="Prénom *">
+                    <input type="tel" id="memberTel" placeholder="Téléphone">
+                    <button id="addMemberBtn" class="add-btn">➕ Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sessions" class="page">
+        <div class="card">
+            <h2>📆 Gérer les paiements</h2>
+            <div id="adminSessionControls" class="admin-only">
+                <div class="info-message">🔐 Mode Admin : Gestion des paiements</div>
+                <div class="form-row">
+                    <button id="generateSessionsBtn">🔄 Générer tous les Jeudis</button>
+                </div>
+                <div class="small-text mt-2" style="color: #1f6e43;">📅 2024 → 2031</div>
+                <hr>
+            </div>
+            <div class="filter-bar" id="yearFilterBar"></div>
+            <select id="sessionSelect" style="width:100%; margin-bottom: 12px;">
+                <option value="">-- Choisir une session --</option>
+            </select>
+            <div id="sessionPaymentsTable"></div>
+        </div>
+    </div>
+
+    <div id="stats" class="page">
+        <div class="card">
+            <h2>📊 Statistiques</h2>
+            
+            <div class="stats-filter-bar">
+                <button id="statsAllBtn" class="stats-filter-btn active">📅 Toutes</button>
+                <button id="statsYearBtn" class="stats-filter-btn">📆 Par année</button>
+                <button id="statsMonthBtn" class="stats-filter-btn">📅 Par mois</button>
+                <select id="statsYearSelect" class="stats-period-select" style="display: none;">
+                    <option value="">Année</option>
+                </select>
+                <select id="statsMonthSelect" class="stats-period-select" style="display: none;">
+                    <option value="">Mois</option>
+                </select>
+                <div id="statsFilterInfo" class="filter-indicator" style="display: none;">
+                    <span id="statsFilterText"></span>
+                    <span id="clearStatsFilter" class="clear-stats-filter">❌ Effacer</span>
+                </div>
+            </div>
+            
+            <div class="stats-search-bar">
+                <div class="stats-search-box">
+                    <input type="text" id="statsSearchInput" placeholder="Rechercher un membre...">
+                </div>
+                <div class="sort-group">
+                    <button class="sort-btn" data-sort="name_asc">A → Z</button>
+                    <button class="sort-btn" data-sort="name_desc">Z → A</button>
+                    <button class="sort-btn" data-sort="amount_asc">💰 ↑</button>
+                    <button class="sort-btn active" data-sort="amount_desc">💰 ↓</button>
+                    <button class="sort-btn" data-sort="unpaid_asc">❌ ↑</button>
+                    <button class="sort-btn" data-sort="unpaid_desc">❌ ↓</button>
+                </div>
+            </div>
+            
+            <div id="statsSummary"></div>
+        </div>
+        
+        <div class="card">
+            <div class="ranking-container">
+                <div class="ranking-box">
+                    <div class="ranking-title">🏆 Classement contribution</div>
+                    <div id="rankingStats" class="ranking-stats small-text"></div>
+                    <div id="rankingList"></div>
+                </div>
+                
+                <div class="ranking-box">
+                    <div class="ranking-title">📅 Dette par mois</div>
+                    <select id="debtMonthSelect" style="width: 100%; padding: 10px; border-radius: 40px;">
+                        <option value="">-- Sélectionner un mois --</option>
+                    </select>
+                    <div id="debtRankingList" class="mt-2">
+                        <div class="text-center small-text" style="padding: 20px;">Sélectionnez un mois</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="syncStatus" class="sync-status">✅ Synchronisé</div>
+
+<div id="loginModal" class="login-overlay">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-logo">🏦</div>
+            <h2 style="color:#1f6e43;">Sunu Nata</h2>
+            <div class="login-subtitle" style="color:#7c8ba0;font-size:0.85rem;">Gestion de tontine</div>
+        </div>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <div class="password-container">
+            <input type="password" id="loginPassword" placeholder="Mot de passe">
+            <span class="toggle-password" onclick="togglePasswordVisibility()">👁️</span>
+        </div>
+        <button id="loginBtn" style="width:100%;">Se connecter</button>
+        <div class="divider" style="margin:20px 0;">ou</div>
+        <button id="visitorLoginBtn" class="visitor-login-btn" style="background:linear-gradient(135deg,#7c8ba0,#95a5a6);width:100%;">👁️ Mode visiteur</button>
+        <div id="loginError" class="error" style="color:#bc4742;margin-top:12px;"></div>
+        <div class="small-text text-center mt-2">🔐 Seuls les admins peuvent modifier</div>
+    </div>
+</div>
+
+<script>
+    window.togglePasswordVisibility = function() {
+        const pwd = document.getElementById('loginPassword');
+        const icon = document.querySelector('.toggle-password');
+        if (pwd.type === 'password') {
+            pwd.type = 'text';
+            icon.textContent = '🙈';
+        } else {
+            pwd.type = 'password';
+            icon.textContent = '👁️';
+        }
+    };
+</script>
+
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-analytics.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDqsgtjEnmWoz_Udoh7pSLFv05nv52k7Vc",
+        authDomain: "kognbi-df972.firebaseapp.com",
+        projectId: "kognbi-df972",
+        storageBucket: "kognbi-df972.firebasestorage.app",
+        messagingSenderId: "387879980586",
+        appId: "1:387879980586:web:da53686ab3a31060547d53",
+        measurementId: "G-3TSD6RLKQN"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const analytics = getAnalytics(app);
+    
+    const FIXED_AMOUNT = 2000;
+    const ITEMS_PER_PAGE = 10;
+    
+    let members = [], sessions = [], payments = [];
+    let currentUser = null, isAdmin = false, unsubscribe = null;
+    let currentSearchTerm = "", currentSortOrder = "asc", currentPage = 1, filteredMembers = [];
+    let statsFilterType = "all", statsSelectedYear = null, statsSelectedMonth = null;
+    let statsSearchTerm = "", statsSortType = "amount_desc", filteredRanking = [];
+    let currentYearFilter = "all";
+    
+    const ADMIN_UIDS = ["rcZsM94xMVMrZdtKvoWwGD8oKLm2", "8nB4yM0qR3sU9wX2zA6cD7eF1gH2iJ", "2cE6gI0kM4oQ8sU1wY5aB7dF9hJ3lN", "7dF9hJ3lN5pR1tV3xZ7bD1fH4jL6nP"];
+
+    function checkIsAdmin(user) { return user && ADMIN_UIDS.includes(user.uid); }
+    
+    function toggleAdminElements(show) {
+        document.querySelectorAll('.admin-only').forEach(el => {
+            if (show) {
+                el.classList.add('visible');
+                el.style.display = 'block';
+            } else {
+                el.classList.remove('visible');
+                el.style.display = 'none';
+            }
+        });
+        document.querySelectorAll('.admin-only-inline').forEach(el => {
+            if (show) {
+                el.classList.add('visible');
+                el.style.display = 'inline-block';
+            } else {
+                el.classList.remove('visible');
+                el.style.display = 'none';
+            }
+        });
+    }
+    
+    function setupRealtimeListener() {
+        if(unsubscribe) unsubscribe();
+        const docRef = doc(db, "tontine", "sunu_nata_data");
+        unsubscribe = onSnapshot(docRef, (docSnap) => {
+            if(docSnap.exists()) {
+                const data = docSnap.data();
+                members = data.members || [];
+                sessions = data.sessions || [];
+                payments = data.payments || [];
+                sessions.forEach(s => { if(!s.year && s.id) s.year = parseInt(s.id.split('-')[0]); });
+                applyFiltersAndSort();
+                renderAll();
+                updateSyncStatus("✅ Données chargées");
+            } else if(!isAdmin) {
+                initializeDefaultData();
+            }
+        }, (error) => updateSyncStatus("⚠️ Erreur"));
+    }
+    
+    function applyFiltersAndSort() {
+        let filtered = [...members];
+        if(currentSearchTerm) {
+            const t = currentSearchTerm.toLowerCase();
+            filtered = filtered.filter(m => m.nom.toLowerCase().includes(t) || m.prenom.toLowerCase().includes(t) || (m.telephone && m.telephone.includes(t)));
+        }
+        filtered.sort((a,b) => {
+            const na = `${a.prenom} ${a.nom}`.toLowerCase();
+            const nb = `${b.prenom} ${b.nom}`.toLowerCase();
+            return currentSortOrder === "asc" ? na.localeCompare(nb) : nb.localeCompare(na);
+        });
+        filteredMembers = filtered;
+        currentPage = 1;
+    }
+    
+    function getPaginatedMembers() { const start = (currentPage - 1) * ITEMS_PER_PAGE; return filteredMembers.slice(start, start + ITEMS_PER_PAGE); }
+    
+    async function saveToFirebase() {
+        if(!isAdmin) return;
+        try {
+            await setDoc(doc(db, "tontine", "sunu_nata_data"), { members, sessions, payments, lastUpdated: new Date().toISOString() });
+            updateSyncStatus("✅ Sauvegardé");
+        } catch(e) { updateSyncStatus("⚠️ Erreur"); }
+    }
+    
+    function updateSyncStatus(msg) {
+        const d = document.getElementById("syncStatus");
+        d.textContent = msg;
+        setTimeout(() => { if(d.textContent === msg) d.style.opacity = "0.7"; }, 2000);
+        d.style.opacity = "1";
+    }
+    
+    function getAllThursdays(start, end) {
+        let thurs = [], cur = new Date(start);
+        while(cur.getDay() !== 4) cur.setDate(cur.getDate() + 1);
+        while(cur <= end) { thurs.push(new Date(cur)); cur.setDate(cur.getDate() + 7); }
+        return thurs;
+    }
+    
+    function formatDateYMD(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function formatFrenchDate(d) { return new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); }
+    
+    async function initializeDefaultData() {
+        members = [
+            { id: "m1", nom: "Diop", prenom: "Fatou", telephone: "77 111 22 33" },
+            { id: "m2", nom: "Ndiaye", prenom: "Oumar", telephone: "78 444 55 66" },
+            { id: "m3", nom: "Sow", prenom: "Aissatou", telephone: "70 123 45 67" },
+            { id: "m4", nom: "Fall", prenom: "Mamadou", telephone: "76 789 01 23" },
+            { id: "m5", nom: "Gueye", prenom: "Aminata", telephone: "77 456 78 90" }
+        ];
+        const thurs = getAllThursdays(new Date(2024,0,1), new Date(2031,11,31));
+        sessions = thurs.map(d => ({ id: formatDateYMD(d), dateLabel: formatFrenchDate(d), timestamp: d.getTime(), year: d.getFullYear() })).sort((a,b) => a.timestamp - b.timestamp);
+        payments = [];
+        for(let s of sessions) for(let m of members) payments.push({ id: `${m.id}_${s.id}`, memberId: m.id, sessionId: s.id, status: "unpaid", amount: FIXED_AMOUNT });
+        await saveToFirebase();
+    }
+    
+    function generateAllSessions() {
+        if(!isAdmin) return alert("Admin uniquement");
+        const thurs = getAllThursdays(new Date(2024,0,1), new Date(2031,11,31));
+        let added = 0;
+        for(let d of thurs) {
+            let id = formatDateYMD(d);
+            if(!sessions.find(s => s.id === id)) {
+                sessions.push({ id, dateLabel: formatFrenchDate(d), timestamp: d.getTime(), year: d.getFullYear() });
+                added++;
+            }
+        }
+        if(added) {
+            sessions.sort((a,b) => a.timestamp - b.timestamp);
+            for(let s of sessions.filter(s => !payments.some(p => p.sessionId === s.id))) {
+                for(let m of members) payments.push({ id: `${m.id}_${s.id}`, memberId: m.id, sessionId: s.id, status: "unpaid", amount: FIXED_AMOUNT });
+            }
+            saveToFirebase();
+            renderAll();
+            alert(`${added} sessions ajoutées`);
+        } else alert("Déjà toutes présentes");
+    }
+    
+    function addMember(nom, prenom, tel) {
+        if(!isAdmin) return alert("Admin uniquement");
+        if(!nom.trim() || !prenom.trim()) return alert("Nom et prénom requis");
+        const id = "m_" + Date.now();
+        members.push({ id, nom: nom.trim(), prenom: prenom.trim(), telephone: tel.trim() || "" });
+        for(let s of sessions) payments.push({ id: `${id}_${s.id}`, memberId: id, sessionId: s.id, status: "unpaid", amount: FIXED_AMOUNT });
+        saveToFirebase();
+        applyFiltersAndSort();
+        renderAll();
+        return true;
+    }
+    
+    function deleteMember(id) {
+        if(!isAdmin) return;
+        const m = members.find(m => m.id === id);
+        if(m && confirm(`Supprimer ${m.prenom} ${m.nom} ?`)) {
+            members = members.filter(m => m.id !== id);
+            payments = payments.filter(p => p.memberId !== id);
+            saveToFirebase();
+            applyFiltersAndSort();
+            renderAll();
+        }
+    }
+    
+    function setPaymentStatus(memberId, sessionId, status) {
+        if(!isAdmin) return;
+        let p = payments.find(p => p.memberId === memberId && p.sessionId === sessionId);
+        if(p) { p.status = status; saveToFirebase(); renderAll(); }
+    }
+    
+    function getMemberStats(mid) {
+        let mp = payments.filter(p => p.memberId === mid);
+        let paid = mp.filter(p => p.status === "paid").length;
+        let unpaid = mp.filter(p => p.status === "unpaid").length;
+        return { weeksPaid: paid, weeksUnpaid: unpaid, totalPaid: paid * FIXED_AMOUNT, debt: unpaid * FIXED_AMOUNT };
+    }
+    
+    function getFilteredStats() {
+        let fp = payments.filter(p => {
+            if(statsFilterType === "year" && statsSelectedYear) return sessions.find(s => s.id === p.sessionId)?.year === statsSelectedYear;
+            if(statsFilterType === "month" && statsSelectedYear !== null && statsSelectedMonth !== null) {
+                let s = sessions.find(s => s.id === p.sessionId);
+                return s && s.year === statsSelectedYear && new Date(s.timestamp).getMonth() === statsSelectedMonth;
+            }
+            return true;
+        });
+        let totalCollected = fp.filter(p => p.status === "paid").reduce((s,p) => s + p.amount, 0);
+        return { totalCollected, totalDebt: (fp.length * FIXED_AMOUNT) - totalCollected };
+    }
+    
+    function getFilteredRanking() {
+        let fp = payments.filter(p => {
+            if(statsFilterType === "year" && statsSelectedYear) return sessions.find(s => s.id === p.sessionId)?.year === statsSelectedYear;
+            if(statsFilterType === "month" && statsSelectedYear !== null && statsSelectedMonth !== null) {
+                let s = sessions.find(s => s.id === p.sessionId);
+                return s && s.year === statsSelectedYear && new Date(s.timestamp).getMonth() === statsSelectedMonth;
+            }
+            return true;
+        });
+        let r = members.map(m => {
+            let mp = fp.filter(p => p.memberId === m.id);
+            let total = mp.filter(p => p.status === "paid").length * FIXED_AMOUNT;
+            let unpaid = mp.filter(p => p.status === "unpaid").length;
+            return { id: m.id, name: `${m.prenom} ${m.nom}`, fullName: `${m.prenom} ${m.nom}`.toLowerCase(), total, unpaid, debt: unpaid * FIXED_AMOUNT, phone: m.telephone || "" };
+        });
+        if(statsSearchTerm) {
+            let t = statsSearchTerm.toLowerCase();
+            r = r.filter(r => r.fullName.includes(t) || r.phone.includes(t));
+        }
+        r.sort((a,b) => {
+            switch(statsSortType) {
+                case "name_asc": return a.fullName.localeCompare(b.fullName);
+                case "name_desc": return b.fullName.localeCompare(a.fullName);
+                case "amount_asc": return a.total - b.total;
+                case "amount_desc": return b.total - a.total;
+                case "unpaid_asc": return a.unpaid - b.unpaid;
+                case "unpaid_desc": return b.unpaid - a.unpaid;
+                default: return b.total - a.total;
+            }
+        });
+        filteredRanking = r;
+        return r;
+    }
+    
+    function getMemberDebtByMonth(mid, year, month) {
+        let ms = sessions.filter(s => { let d = new Date(s.timestamp); return d.getFullYear() === year && d.getMonth() === month; });
+        let debt = 0;
+        ms.forEach(s => { let p = payments.find(p => p.memberId === mid && p.sessionId === s.id); if(p && p.status === "unpaid") debt += FIXED_AMOUNT; });
+        return { totalDebt: debt, unpaidCount: debt / FIXED_AMOUNT };
+    }
+    
+    function renderAll() { renderHome(); renderMembersPage(); renderYearFilter(); renderSessionsPage(); renderStatsPage(); populateMonthSelector(); populateStatsYearSelect(); populateStatsMonthSelect(); }
+    
+    function renderHome() {
+        document.getElementById("homeTotalMoney").innerText = payments.filter(p => p.status === "paid").reduce((s,p) => s + p.amount, 0).toLocaleString();
+        document.getElementById("homeMembersCount").innerText = members.length;
+        document.getElementById("homeSessionsCount").innerText = sessions.length;
+    }
+    
+    function renderMembersPage() {
+        let container = document.getElementById("membersList");
+        const paginated = getPaginatedMembers();
+        if(paginated.length === 0) { container.innerHTML = `<div class="text-center">Aucun membre trouvé</div>`; renderPagination(); return; }
+        container.innerHTML = `<div class="result-count">${filteredMembers.length} membre(s)</div>` + paginated.map(m => {
+            let s = getMemberStats(m.id);
+            return `<div class="member-row"><div class="member-info"><div class="member-name">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</div><div class="member-phone">📞 ${m.telephone || "Non renseigné"}</div><div class="small-text">✅ ${s.weeksPaid} | ❌ ${s.weeksUnpaid} | 💰 ${s.totalPaid.toLocaleString()} F</div></div><div class="member-actions"><button class="details-btn" data-id="${m.id}">📋 Détails</button>${isAdmin ? `<button class="delete-btn admin-only-inline visible" data-id="${m.id}">🗑️</button>` : ''}</div></div>`;
+        }).join('');
+        document.querySelectorAll('.details-btn').forEach(b => b.addEventListener('click', () => showMemberDetails(b.dataset.id)));
+        if(isAdmin) document.querySelectorAll('.delete-btn').forEach(b => b.addEventListener('click', () => deleteMember(b.dataset.id)));
+        renderPagination();
+    }
+    
+    function renderPagination() {
+        let total = Math.ceil(filteredMembers.length / ITEMS_PER_PAGE);
+        let div = document.getElementById("pagination");
+        if(total <= 1) { div.innerHTML = ""; return; }
+        let html = `<button class="page-btn" data-page="prev" ${currentPage === 1 ? 'disabled' : ''}>◀</button>`;
+        for(let i = 1; i <= Math.min(total, 5); i++) html += `<button class="page-btn ${currentPage === i ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        if(total > 5) html += `<span>...</span><button class="page-btn" data-page="${total}">${total}</button>`;
+        html += `<button class="page-btn" data-page="next" ${currentPage === total ? 'disabled' : ''}>▶</button>`;
+        div.innerHTML = html;
+        document.querySelectorAll('.page-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                if(b.disabled) return;
+                let p = b.dataset.page;
+                if(p === 'prev') currentPage--;
+                else if(p === 'next') currentPage++;
+                else currentPage = parseInt(p);
+                renderMembersPage();
+            });
+        });
+    }
+    
+    function showMemberDetails(mid) {
+        let m = members.find(m => m.id === mid);
+        if(!m) return;
+        let modal = document.createElement('div');
+        modal.className = 'modal';
+        let content = document.createElement('div');
+        content.className = 'modal-content';
+        content.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><h3>${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</h3><span style="cursor:pointer;font-size:24px;">&times;</span></div><div id="detailContent">Chargement...</div><button id="closeModalBtn" style="margin-top:16px;">Fermer</button>`;
+        modal.appendChild(content);
+        document.body.appendChild(modal);
+        let close = () => modal.remove();
+        content.querySelector('span')?.addEventListener('click', close);
+        content.querySelector('#closeModalBtn')?.addEventListener('click', close);
+        
+        let years = [...new Set(sessions.map(s => s.year))].sort((a,b) => b - a);
+        let currentYear = years[0] || 2024;
+        
+        function loadYear(year) {
+            let ys = sessions.filter(s => s.year === year).sort((a,b) => a.timestamp - b.timestamp);
+            let byMonth = {};
+            ys.forEach(s => { let m = new Date(s.timestamp).getMonth(); if(!byMonth[m]) byMonth[m] = []; byMonth[m].push(s); });
+            let mp = payments.filter(p => p.memberId === mid);
+            let monthsNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+            let html = `<div class="year-nav"><button id="prevYear" ${year <= Math.min(...years) ? 'disabled' : ''}>◀ Année précédente</button><span>${year}</span><button id="nextYear" ${year >= Math.max(...years) ? 'disabled' : ''}>Année suivante ▶</button></div>`;
+            for(let i = 0; i < 12; i++) {
+                let ms = byMonth[i];
+                if(!ms) continue;
+                let paid = 0, unpaid = 0;
+                ms.forEach(s => { let p = mp.find(p => p.sessionId === s.id); if(p && p.status === 'paid') paid++; else if(p) unpaid++; });
+                html += `<div class="month-section"><div class="month-header">📅 ${monthsNames[i]} ${year} (${paid}✅ / ${unpaid}❌)</div><div class="month-content">`;
+                ms.forEach(s => {
+                    let p = mp.find(p => p.sessionId === s.id);
+                    let status = p ? p.status : 'unpaid';
+                    html += `<div class="weekday-item"><span>${s.dateLabel}</span><span class="status-badge ${status === 'paid' ? 'status-paid' : 'status-unpaid'}">${status === 'paid' ? '✅ PAYÉ' : '❌ NON PAYÉ'}</span></div>`;
+                });
+                html += `</div></div>`;
+            }
+            document.getElementById('detailContent').innerHTML = html;
+            document.querySelectorAll('.month-header').forEach(h => {
+                let n = h.nextElementSibling;
+                h.addEventListener('click', () => { h.classList.toggle('collapsed'); n.classList.toggle('collapsed'); });
+            });
+            document.getElementById('prevYear')?.addEventListener('click', () => loadYear(year - 1));
+            document.getElementById('nextYear')?.addEventListener('click', () => loadYear(year + 1));
+        }
+        loadYear(currentYear);
+    }
+    
+    function renderYearFilter() {
+        let years = [...new Set(sessions.map(s => s.year))].sort((a,b) => a - b);
+        let html = `<span class="year-filter ${currentYearFilter === 'all' ? 'active' : ''}" data-year="all">📅 Toutes (${sessions.length})</span>`;
+        years.forEach(y => { let c = sessions.filter(s => s.year === y).length; html += `<span class="year-filter ${currentYearFilter === y.toString() ? 'active' : ''}" data-year="${y}">📅 ${y} (${c})</span>`; });
+        document.getElementById("yearFilterBar").innerHTML = html;
+        document.querySelectorAll('.year-filter').forEach(el => {
+            el.addEventListener('click', () => { currentYearFilter = el.dataset.year; renderYearFilter(); renderSessionsPage(); });
+        });
+    }
+    
+    function renderSessionsPage() {
+        let select = document.getElementById("sessionSelect");
+        let filtered = currentYearFilter === "all" ? sessions : sessions.filter(s => s.year === parseInt(currentYearFilter));
+        if(filtered.length === 0) { select.innerHTML = "<option>Aucune</option>"; document.getElementById("sessionPaymentsTable").innerHTML = ""; return; }
+        let sorted = [...filtered].sort((a,b) => b.timestamp - a.timestamp);
+        select.innerHTML = `<option value="">-- Choisir --</option>` + sorted.map(s => `<option value="${s.id}">${s.dateLabel}</option>`).join('');
+        select.onchange = () => {
+            let sid = select.value;
+            if(!sid) { document.getElementById("sessionPaymentsTable").innerHTML = ""; return; }
+            let s = sessions.find(s => s.id === sid);
+            let html = `<div class="mb-2 small-text">💰 Session du ${s.dateLabel} — ${FIXED_AMOUNT} FCFA</div><div class="payment-table"><div class="payment-header"><span>Membre</span><span>Téléphone</span><span>Statut</span></div>`;
+            for(let m of members) {
+                let p = payments.find(p => p.memberId === m.id && p.sessionId === sid);
+                let status = p ? p.status : "unpaid";
+                html += `<div class="payment-line"><span><strong>${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</strong></span><span>${m.telephone || "—"}</span><div class="pay-buttons"><span class="status-badge ${status === 'paid' ? 'status-paid' : 'status-unpaid'}">${status === 'paid' ? '🟢 PAYÉ' : '🔴 NON PAYÉ'}</span>${isAdmin ? `<button class="btn-paid" data-member="${m.id}" data-session="${sid}">✔️ Payé</button><button class="btn-unpaid" data-member="${m.id}" data-session="${sid}">❌ Non payé</button>` : ''}</div></div>`;
+            }
+            html += `</div>`;
+            document.getElementById("sessionPaymentsTable").innerHTML = html;
+            if(isAdmin) {
+                document.querySelectorAll('.btn-paid').forEach(b => b.addEventListener('click', () => setPaymentStatus(b.dataset.member, b.dataset.session, "paid")));
+                document.querySelectorAll('.btn-unpaid').forEach(b => b.addEventListener('click', () => setPaymentStatus(b.dataset.member, b.dataset.session, "unpaid")));
+            }
+        };
+        if(select.value === "" && sorted.length > 0) { select.value = sorted[0].id; select.onchange(); }
+    }
+    
+    function renderStatsPage() {
+        let stats = getFilteredStats();
+        let ranking = getFilteredRanking();
+        let periodLabel = "";
+        if(statsFilterType === "year" && statsSelectedYear) periodLabel = `<div class="small-text text-center" style="background:#eef2f5;padding:8px;border-radius:12px;margin-bottom:12px;">📆 Année ${statsSelectedYear}</div>`;
+        else if(statsFilterType === "month" && statsSelectedYear !== null && statsSelectedMonth !== null) {
+            let monthsNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+            periodLabel = `<div class="small-text text-center" style="background:#eef2f5;padding:8px;border-radius:12px;margin-bottom:12px;">📅 ${monthsNames[statsSelectedMonth]} ${statsSelectedYear}</div>`;
+        }
+        let totalCollected = ranking.reduce((s,r) => s + r.total, 0);
+        let totalDebt = ranking.reduce((s,r) => s + r.debt, 0);
+        document.getElementById("statsSummary").innerHTML = `${periodLabel}<div class="stats-grid"><div class="stat-card"><div class="stat-value">${totalCollected.toLocaleString()} F</div><div class="stat-label">💰 Collecté</div></div><div class="stat-card"><div class="stat-value" style="color:#e67e22;">${totalDebt.toLocaleString()} F</div><div class="stat-label">💸 Dette</div></div><div class="stat-card"><div class="stat-value">${ranking.length}</div><div class="stat-label">👥 Membres</div></div></div>`;
+        document.getElementById("rankingStats").innerHTML = `<div class="small-text">📊 ${ranking.length} membre(s) sur ${members.length}${statsSearchTerm ? ` • 🔍 "${statsSearchTerm}"` : ''}</div>`;
+        if(ranking.length === 0) { document.getElementById("rankingList").innerHTML = `<div class="text-center">Aucun membre</div>`; return; }
+        document.getElementById("rankingList").innerHTML = ranking.map((r,i) => `<div class="member-row"><div><span style="font-weight:700;">${i+1}. ${escapeHtml(r.name)}</span><div class="small-text">❌ ${r.unpaid} impayée(s) | 💰 ${r.total.toLocaleString()} F</div></div><div><strong>${r.total.toLocaleString()} F</strong>${r.unpaid > 0 ? `<span class="badge-warning">-${r.debt.toLocaleString()} F</span>` : ''}</div></div>`).join('');
+    }
+    
+    function populateMonthSelector() {
+        let select = document.getElementById("debtMonthSelect");
+        let years = [...new Set(sessions.map(s => s.year))].sort();
+        let monthsNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+        let html = '<option value="">-- Sélectionner --</option>';
+        for(let y of years) {
+            let ms = [...new Set(sessions.filter(s => s.year === y).map(s => new Date(s.timestamp).getMonth()))];
+            if(ms.length) html += `<optgroup label="${y}">`;
+            ms.forEach(m => { let c = sessions.filter(s => s.year === y && new Date(s.timestamp).getMonth() === m).length; html += `<option value="${y}-${m}">${monthsNames[m]} ${y} (${c} séances)</option>`; });
+            if(ms.length) html += `</optgroup>`;
+        }
+        select.innerHTML = html;
+        select.onchange = () => {
+            if(select.value) { let [y,m] = select.value.split('-'); renderDebtRanking(parseInt(y), parseInt(m)); }
+            else document.getElementById("debtRankingList").innerHTML = '<div class="text-center small-text">Sélectionnez un mois</div>';
+        };
+    }
+    
+    function renderDebtRanking(year, month) {
+        let monthsNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+        let debts = members.map(m => { let d = getMemberDebtByMonth(m.id, year, month); return { name: `${m.prenom} ${m.nom}`, phone: m.telephone, totalDebt: d.totalDebt, unpaidCount: d.unpaidCount }; }).filter(d => d.totalDebt > 0).sort((a,b) => b.totalDebt - a.totalDebt);
+        let container = document.getElementById("debtRankingList");
+        if(debts.length === 0) { container.innerHTML = `<div class="text-center small-text">✅ Tout payé pour ${monthsNames[month]} ${year} !</div>`; return; }
+        let total = debts.reduce((s,d) => s + d.totalDebt, 0);
+        container.innerHTML = `<div class="small-text text-center" style="background:#fff0ee;padding:8px;border-radius:12px;margin-bottom:12px;">💰 Total dû: ${total.toLocaleString()} F</div>` + debts.map((d,i) => `<div class="debtor-item"><div><strong>${i+1}. ${escapeHtml(d.name)}</strong><div class="small-text">📞 ${d.phone || 'Non renseigné'}</div></div><div class="debtor-amount">${d.totalDebt.toLocaleString()} F</div></div>`).join('');
+    }
+    
+    function populateStatsYearSelect() {
+        let s = document.getElementById("statsYearSelect");
+        let years = [...new Set(sessions.map(s => s.year))].sort((a,b) => b - a);
+        s.innerHTML = '<option value="">Année</option>' + years.map(y => `<option value="${y}">📅 ${y}</option>`).join('');
+        s.onchange = () => { if(s.value) { statsSelectedYear = parseInt(s.value); statsFilterType = "year"; updateStatsFilterUI(); renderStatsPage(); } };
+    }
+    
+    function populateStatsMonthSelect() {
+        let s = document.getElementById("statsMonthSelect");
+        let years = [...new Set(sessions.map(s => s.year))].sort((a,b) => b - a);
+        let monthsNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+        let html = '<option value="">Mois</option>';
+        for(let y of years) {
+            let ms = [...new Set(sessions.filter(s => s.year === y).map(s => new Date(s.timestamp).getMonth()))];
+            if(ms.length) html += `<optgroup label="${y}">`;
+            ms.forEach(m => { let c = sessions.filter(s => s.year === y && new Date(s.timestamp).getMonth() === m).length; html += `<option value="${y}-${m}">${monthsNames[m]} ${y} (${c})</option>`; });
+            if(ms.length) html += `</optgroup>`;
+        }
+        s.innerHTML = html;
+        s.onchange = () => { if(s.value) { let [y,m] = s.value.split('-'); statsSelectedYear = parseInt(y); statsSelectedMonth = parseInt(m); statsFilterType = "month"; updateStatsFilterUI(); renderStatsPage(); } };
+    }
+    
+    function updateStatsFilterUI() {
+        let all = document.getElementById("statsAllBtn"), year = document.getElementById("statsYearBtn"), month = document.getElementById("statsMonthBtn");
+        let ys = document.getElementById("statsYearSelect"), ms = document.getElementById("statsMonthSelect");
+        let info = document.getElementById("statsFilterInfo"), txt = document.getElementById("statsFilterText");
+        all.classList.remove("active"); year.classList.remove("active"); month.classList.remove("active");
+        ys.style.display = "none"; ms.style.display = "none";
+        if(statsFilterType === "all") { all.classList.add("active"); info.style.display = "none"; }
+        else if(statsFilterType === "year") { year.classList.add("active"); ys.style.display = "block"; if(statsSelectedYear) { ys.value = statsSelectedYear; info.style.display = "flex"; txt.innerHTML = `📆 Année ${statsSelectedYear}`; } else info.style.display = "none"; }
+        else if(statsFilterType === "month") { month.classList.add("active"); ms.style.display = "block"; if(statsSelectedYear !== null && statsSelectedMonth !== null) { ms.value = `${statsSelectedYear}-${statsSelectedMonth}`; info.style.display = "flex"; let mn = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']; txt.innerHTML = `📅 ${mn[statsSelectedMonth]} ${statsSelectedYear}`; } else info.style.display = "none"; }
+    }
+    
+    function resetStatsFilter() { statsFilterType = "all"; statsSelectedYear = null; statsSelectedMonth = null; updateStatsFilterUI(); renderStatsPage(); }
+    function updateSortButtonsUI() { document.querySelectorAll('.sort-btn').forEach(b => { b.classList.remove('active'); if(b.dataset.sort === statsSortType) b.classList.add('active'); }); }
+    function exportToPDF() { alert("Fonction PDF disponible - version mobile optimisée"); }
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m) { if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; return m; }); }
+    
+    // Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            let pageId = btn.getAttribute('data-page');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+            if(pageId === 'stats') { populateMonthSelector(); populateStatsYearSelect(); populateStatsMonthSelect(); renderStatsPage(); }
+            if(pageId === 'sessions') { renderYearFilter(); renderSessionsPage(); }
+            if(pageId === 'members') renderMembersPage();
+        });
+    });
+    
+    // Auth
+    onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        isAdmin = checkIsAdmin(user);
+        if(user && isAdmin) {
+            document.getElementById("loginModal").style.display = "none";
+            document.getElementById("logoutBtn").classList.remove("hidden");
+            document.getElementById("showLoginBtnHeader").classList.add("hidden");
+            document.getElementById("userInfo").innerHTML = `<span class="admin-badge">👑 Admin: ${user.email}</span>`;
+            toggleAdminElements(true);
+            setupRealtimeListener();
+        } else {
+            if(user && !isAdmin) signOut(auth);
+            document.getElementById("logoutBtn").classList.add("hidden");
+            document.getElementById("showLoginBtnHeader").classList.remove("hidden");
+            document.getElementById("userInfo").innerHTML = `<span class="visitor-badge">👁️ Mode visiteur</span>`;
+            toggleAdminElements(false);
+            setupRealtimeListener();
+        }
+    });
+    
+    document.getElementById("showLoginBtnHeader")?.addEventListener("click", () => document.getElementById("loginModal").style.display = "flex");
+    document.getElementById("visitorLoginBtn")?.addEventListener("click", () => document.getElementById("loginModal").style.display = "none");
+    document.getElementById("loginBtn")?.addEventListener("click", async () => {
+        let email = document.getElementById("loginEmail").value, pwd = document.getElementById("loginPassword").value, err = document.getElementById("loginError");
+        err.textContent = "";
+        if(!email || !pwd) { err.textContent = "❌ Champs requis"; return; }
+        try {
+            let uc = await signInWithEmailAndPassword(auth, email, pwd);
+            if(!ADMIN_UIDS.includes(uc.user.uid)) { err.textContent = "❌ Pas admin"; await signOut(auth); return; }
+            document.getElementById("loginModal").style.display = "none";
+        } catch(e) { err.textContent = "❌ Email ou mot de passe incorrect"; }
+    });
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => { await signOut(auth); alert("Mode visiteur"); });
+    
+    // Event listeners
+    document.getElementById("statsAllBtn")?.addEventListener("click", () => resetStatsFilter());
+    document.getElementById("statsYearBtn")?.addEventListener("click", () => { statsFilterType = "year"; statsSelectedYear = null; statsSelectedMonth = null; updateStatsFilterUI(); renderStatsPage(); });
+    document.getElementById("statsMonthBtn")?.addEventListener("click", () => { statsFilterType = "month"; statsSelectedYear = null; statsSelectedMonth = null; updateStatsFilterUI(); renderStatsPage(); });
+    document.getElementById("clearStatsFilter")?.addEventListener("click", () => resetStatsFilter());
+    document.getElementById("statsSearchInput")?.addEventListener("input", (e) => { statsSearchTerm = e.target.value; renderStatsPage(); });
+    document.querySelectorAll('.sort-btn').forEach(b => b.addEventListener("click", () => { statsSortType = b.dataset.sort; updateSortButtonsUI(); renderStatsPage(); }));
+    document.getElementById("searchMemberInput")?.addEventListener("input", (e) => { currentSearchTerm = e.target.value; applyFiltersAndSort(); renderMembersPage(); });
+    document.getElementById("sortAZBtn")?.addEventListener("click", () => { currentSortOrder = "asc"; document.getElementById("sortAZBtn").classList.add("active"); document.getElementById("SortZABtn").classList.remove("active"); applyFiltersAndSort(); renderMembersPage(); });
+    document.getElementById("SortZABtn")?.addEventListener("click", () => { currentSortOrder = "desc"; document.getElementById("SortZABtn").classList.add("active"); document.getElementById("sortAZBtn").classList.remove("active"); applyFiltersAndSort(); renderMembersPage(); });
+    document.getElementById("addMemberBtn")?.addEventListener("click", () => { let n = document.getElementById("memberNom").value, p = document.getElementById("memberPrenom").value, t = document.getElementById("memberTel").value; if(addMember(n,p,t)) { document.getElementById("memberNom").value = ""; document.getElementById("memberPrenom").value = ""; document.getElementById("memberTel").value = ""; } });
+    document.getElementById("generateSessionsBtn")?.addEventListener("click", generateAllSessions);
+    document.getElementById("exportAllPdfBtn")?.addEventListener("click", exportToPDF);
+</script>
+
+</body>
+</html>
