@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
     <title>Sunu Nata - Gestion Tontine</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f6e43">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sunu Nata">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
             background: linear-gradient(135deg, #f0f2f5 0%, #e8ecf1 100%);
@@ -18,32 +18,21 @@
             color: #1a2c3e;
             min-height: 100vh;
         }
-
-        .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        /* Header responsive */
+        .app-container { max-width: 1400px; margin: 0 auto; }
         #adminHeader {
             display: flex;
             flex-direction: column;
             gap: 12px;
             margin-bottom: 16px;
         }
-
         @media (min-width: 480px) {
             #adminHeader {
                 flex-direction: row;
                 justify-content: space-between;
                 align-items: center;
             }
-            body {
-                padding: 16px;
-            }
+            body { padding: 16px; }
         }
-
-        /* Navigation tabs responsive */
         .nav-tabs {
             display: flex;
             gap: 6px;
@@ -58,7 +47,6 @@
             background: rgba(255,255,255,0.98);
             backdrop-filter: blur(10px);
         }
-
         .nav-btn {
             flex: 1;
             text-align: center;
@@ -72,43 +60,23 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-
         @media (min-width: 480px) {
-            .nav-btn {
-                padding: 12px 8px;
-                font-size: 0.85rem;
-            }
+            .nav-btn { padding: 12px 8px; font-size: 0.85rem; }
         }
-
         @media (min-width: 640px) {
-            .nav-btn {
-                font-size: 0.95rem;
-                padding: 12px 16px;
-            }
+            .nav-btn { font-size: 0.95rem; padding: 12px 16px; }
         }
-
         .nav-btn.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
             box-shadow: 0 2px 8px rgba(31,110,67,0.3);
         }
-
-        /* Pages */
-        .page {
-            display: none;
-            animation: fade 0.3s ease;
-        }
-
-        .page.active-page {
-            display: block;
-        }
-
+        .page { display: none; animation: fade 0.3s ease; }
+        .page.active-page { display: block; }
         @keyframes fade {
             from { opacity: 0; transform: translateY(10px);}
             to { opacity: 1; transform: translateY(0);}
         }
-
-        /* Cards responsive */
         .card {
             background: white;
             border-radius: 24px;
@@ -116,14 +84,9 @@
             margin-bottom: 16px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.05);
         }
-
         @media (min-width: 768px) {
-            .card {
-                padding: 24px 28px;
-                margin-bottom: 20px;
-            }
+            .card { padding: 24px 28px; margin-bottom: 20px; }
         }
-
         h2 {
             font-size: 1.3rem;
             font-weight: 700;
@@ -134,21 +97,13 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-
-        /* Stats grid responsive */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 12px;
             margin: 16px 0;
         }
-
-        @media (min-width: 480px) {
-            .stats-grid {
-                gap: 16px;
-            }
-        }
-
+        @media (min-width: 480px) { .stats-grid { gap: 16px; } }
         .stat-card {
             background: linear-gradient(135deg, #f8fafc, #ffffff);
             border-radius: 20px;
@@ -156,36 +111,22 @@
             text-align: center;
             border: 1px solid #e2edf2;
         }
-
         .stat-value {
             font-size: 1.6rem;
             font-weight: 800;
             color: #1f6e43;
             word-break: break-word;
         }
-
         @media (min-width: 480px) {
-            .stat-value {
-                font-size: 2rem;
-            }
-            .stat-card {
-                padding: 20px;
-            }
+            .stat-value { font-size: 2rem; }
+            .stat-card { padding: 20px; }
         }
-
         .stat-label {
             font-size: 0.7rem;
             color: #7c8ba0;
             margin-top: 6px;
         }
-
-        @media (min-width: 480px) {
-            .stat-label {
-                font-size: 0.8rem;
-            }
-        }
-
-        /* Member row responsive */
+        @media (min-width: 480px) { .stat-label { font-size: 0.8rem; } }
         .member-row {
             display: flex;
             flex-direction: column;
@@ -197,7 +138,6 @@
             border: 1px solid #e2edf2;
             transition: all 0.2s;
         }
-
         @media (min-width: 480px) {
             .member-row {
                 flex-direction: row;
@@ -207,34 +147,15 @@
                 border-radius: 60px;
             }
         }
-
-        .member-info {
-            flex: 2;
-        }
-
-        .member-name {
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .member-phone {
-            font-size: 0.75rem;
-            color: #7c8ba0;
-            margin-top: 4px;
-        }
-
+        .member-info { flex: 2; }
+        .member-name { font-weight: 700; font-size: 1rem; }
+        .member-phone { font-size: 0.75rem; color: #7c8ba0; margin-top: 4px; }
         .member-actions {
             display: flex;
             gap: 8px;
             justify-content: flex-start;
         }
-
-        @media (min-width: 480px) {
-            .member-actions {
-                justify-content: flex-end;
-            }
-        }
-
+        @media (min-width: 480px) { .member-actions { justify-content: flex-end; } }
         .delete-btn, .details-btn, .add-btn {
             border: none;
             padding: 8px 16px;
@@ -243,37 +164,16 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-
-        .delete-btn {
-            background: #fff0ee;
-            color: #bc4742;
-        }
-
-        .details-btn {
-            background: #eef2f9;
-            color: #1f6e43;
-        }
-
-        .add-btn {
-            background: linear-gradient(135deg, #1f6e43, #2d8a55);
-            color: white;
-        }
-
-        /* Form rows responsive */
+        .delete-btn { background: #fff0ee; color: #bc4742; }
+        .details-btn { background: #eef2f9; color: #1f6e43; }
+        .add-btn { background: linear-gradient(135deg, #1f6e43, #2d8a55); color: white; }
         .form-row {
             display: flex;
             flex-direction: column;
             gap: 10px;
             margin-top: 16px;
         }
-
-        @media (min-width: 480px) {
-            .form-row {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-        }
-
+        @media (min-width: 480px) { .form-row { flex-direction: row; flex-wrap: wrap; } }
         input, select {
             padding: 12px 16px;
             border-radius: 60px;
@@ -283,14 +183,7 @@
             transition: border-color 0.2s;
             width: 100%;
         }
-
-        @media (min-width: 480px) {
-            input, select {
-                width: auto;
-                flex: 1;
-            }
-        }
-
+        @media (min-width: 480px) { input, select { width: auto; flex: 1; } }
         button {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
@@ -302,32 +195,15 @@
             transition: all 0.2s;
             font-size: 0.9rem;
         }
-
-        /* Search bar responsive */
         .search-filter-bar {
             display: flex;
             flex-direction: column;
             gap: 12px;
             margin-bottom: 20px;
         }
-
-        @media (min-width: 480px) {
-            .search-filter-bar {
-                flex-direction: row;
-                align-items: center;
-            }
-        }
-
-        .search-box {
-            flex: 2;
-            position: relative;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding-left: 42px;
-        }
-
+        @media (min-width: 480px) { .search-filter-bar { flex-direction: row; align-items: center; } }
+        .search-box { flex: 2; position: relative; }
+        .search-box input { width: 100%; padding-left: 42px; }
         .search-box::before {
             content: "🔍";
             position: absolute;
@@ -336,13 +212,7 @@
             transform: translateY(-50%);
             font-size: 1rem;
         }
-
-        .filter-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .filter-btn {
             background: #f0f4f8;
             color: #3a5a78;
@@ -352,26 +222,21 @@
             cursor: pointer;
             border: none;
         }
-
         .filter-btn.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
         }
-
-        /* Payment table responsive */
         .payment-table {
             margin-top: 12px;
             border-radius: 20px;
             overflow-x: auto;
         }
-
         .payment-header, .payment-line {
             display: grid;
             grid-template-columns: 1fr;
             gap: 8px;
             padding: 12px 16px;
         }
-
         @media (min-width: 480px) {
             .payment-header, .payment-line {
                 grid-template-columns: 2fr 1.5fr 1fr;
@@ -379,45 +244,28 @@
                 align-items: center;
             }
         }
-
-        .payment-header {
-            background: #eef2f5;
-            font-weight: 700;
-            font-size: 0.8rem;
-        }
-
-        .payment-line {
-            border-bottom: 1px solid #e9edf2;
-            background: white;
-        }
-
-        .pay-buttons {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
+        .payment-header { background: #eef2f5; font-weight: 700; font-size: 0.8rem; }
+        .payment-line { border-bottom: 1px solid #e9edf2; background: white; }
+        .pay-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .btn-paid, .btn-unpaid {
             padding: 6px 12px;
             font-size: 0.75rem;
             border-radius: 40px;
+            transition: all 0.2s;
+            cursor: pointer;
         }
-
-        .btn-paid { background: #1f6e43; }
-        .btn-unpaid { background: #bc4742; }
-
+        .btn-paid { background: #1f6e43; color: white; }
+        .btn-paid:hover { background: #0e4a2c; transform: scale(1.02); }
+        .btn-unpaid { background: #bc4742; color: white; }
+        .btn-unpaid:hover { background: #8b2e2a; transform: scale(1.02); }
         .status-badge {
             padding: 4px 12px;
             border-radius: 30px;
             font-size: 0.7rem;
             font-weight: 700;
         }
-
         .status-paid { background: #dff0e5; color: #1f6e43; }
         .status-unpaid { background: #ffe0db; color: #bc4742; }
-
-        /* Year filter responsive */
         .filter-bar {
             display: flex;
             gap: 8px;
@@ -427,7 +275,6 @@
             padding-bottom: 4px;
             -webkit-overflow-scrolling: touch;
         }
-
         .year-filter {
             background: #f0f4f8;
             border-radius: 40px;
@@ -438,28 +285,19 @@
             white-space: nowrap;
             font-size: 0.8rem;
         }
-
         .year-filter.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
         }
-
-        /* Stats bar responsive */
         .stats-filter-bar {
             display: flex;
             flex-direction: column;
             gap: 10px;
             margin-bottom: 20px;
         }
-
         @media (min-width: 480px) {
-            .stats-filter-bar {
-                flex-direction: row;
-                flex-wrap: wrap;
-                align-items: center;
-            }
+            .stats-filter-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
         }
-
         .stats-filter-btn {
             background: #f0f4f8;
             color: #3a5a78;
@@ -469,12 +307,10 @@
             cursor: pointer;
             border: none;
         }
-
         .stats-filter-btn.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
         }
-
         .stats-period-select {
             padding: 10px 20px;
             border-radius: 40px;
@@ -482,7 +318,6 @@
             background: white;
             font-weight: 500;
         }
-
         .stats-search-bar {
             display: flex;
             flex-direction: column;
@@ -492,25 +327,11 @@
             padding: 16px;
             border-radius: 20px;
         }
-
         @media (min-width: 480px) {
-            .stats-search-bar {
-                flex-direction: row;
-                flex-wrap: wrap;
-                align-items: center;
-            }
+            .stats-search-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
         }
-
-        .stats-search-box {
-            flex: 2;
-            position: relative;
-        }
-
-        .stats-search-box input {
-            width: 100%;
-            padding-left: 40px;
-        }
-
+        .stats-search-box { flex: 2; position: relative; }
+        .stats-search-box input { width: 100%; padding-left: 40px; }
         .stats-search-box::before {
             content: "🔍";
             position: absolute;
@@ -519,13 +340,7 @@
             transform: translateY(-50%);
             font-size: 1rem;
         }
-
-        .sort-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .sort-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .sort-btn {
             background: #f0f4f8;
             color: #3a5a78;
@@ -536,38 +351,24 @@
             cursor: pointer;
             border: none;
         }
-
         @media (min-width: 480px) {
-            .sort-btn {
-                padding: 10px 16px;
-                font-size: 0.8rem;
-            }
+            .sort-btn { padding: 10px 16px; font-size: 0.8rem; }
         }
-
         .sort-btn.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
         }
-
-        /* Ranking container responsive */
         .ranking-container {
             display: grid;
             grid-template-columns: 1fr;
             gap: 20px;
         }
-
-        @media (min-width: 768px) {
-            .ranking-container {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
+        @media (min-width: 768px) { .ranking-container { grid-template-columns: 1fr 1fr; } }
         .ranking-box {
             background: #f8fafc;
             border-radius: 20px;
             padding: 16px;
         }
-
         .ranking-title {
             font-size: 1rem;
             font-weight: 700;
@@ -578,8 +379,6 @@
             align-items: center;
             gap: 8px;
         }
-
-        /* Modal responsive */
         .modal {
             position: fixed;
             top: 0;
@@ -593,7 +392,6 @@
             justify-content: center;
             z-index: 1000;
         }
-
         .modal-content {
             background: white;
             max-width: 95%;
@@ -604,15 +402,7 @@
             overflow-y: auto;
             margin: 16px;
         }
-
-        @media (min-width: 480px) {
-            .modal-content {
-                padding: 24px;
-                margin: 0;
-            }
-        }
-
-        /* Year nav responsive */
+        @media (min-width: 480px) { .modal-content { padding: 24px; margin: 0; } }
         .year-nav {
             display: flex;
             justify-content: space-between;
@@ -621,13 +411,7 @@
             flex-wrap: wrap;
             margin-bottom: 16px;
         }
-
-        .year-nav button {
-            padding: 8px 12px;
-            font-size: 0.8rem;
-        }
-
-        /* Login modal responsive */
+        .year-nav button { padding: 8px 12px; font-size: 0.8rem; }
         .login-overlay {
             position: fixed;
             top: 0;
@@ -641,7 +425,6 @@
             justify-content: center;
             z-index: 1000;
         }
-
         .login-card {
             background: white;
             border-radius: 32px;
@@ -651,13 +434,7 @@
             text-align: center;
             margin: 16px;
         }
-
-        @media (min-width: 480px) {
-            .login-card {
-                padding: 40px 32px;
-            }
-        }
-
+        @media (min-width: 480px) { .login-card { padding: 40px 32px; } }
         .login-logo {
             width: 70px;
             height: 70px;
@@ -669,17 +446,8 @@
             margin: 0 auto 16px;
             font-size: 36px;
         }
-
-        .password-container {
-            position: relative;
-            margin: 12px 0;
-        }
-
-        .password-container input {
-            width: 100%;
-            padding: 12px 45px 12px 16px;
-        }
-
+        .password-container { position: relative; margin: 12px 0; }
+        .password-container input { width: 100%; padding: 12px 45px 12px 16px; }
         .toggle-password {
             position: absolute;
             right: 16px;
@@ -687,8 +455,6 @@
             transform: translateY(-50%);
             cursor: pointer;
         }
-
-        /* Pagination responsive */
         .pagination {
             display: flex;
             justify-content: center;
@@ -696,7 +462,6 @@
             margin-top: 20px;
             flex-wrap: wrap;
         }
-
         .page-btn {
             background: #f0f4f8;
             color: #3a5a78;
@@ -707,32 +472,20 @@
             border-radius: 40px;
             cursor: pointer;
         }
-
         .page-btn.active {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
         }
-
-        .page-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Utility classes */
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .small-text { font-size: 0.7rem; color: #7c8ba0; }
-        @media (min-width: 480px) {
-            .small-text { font-size: 0.75rem; }
-        }
-
+        @media (min-width: 480px) { .small-text { font-size: 0.75rem; } }
         .text-center { text-align: center; }
         .mt-2 { margin-top: 12px; }
         .mb-2 { margin-bottom: 12px; }
-
         .admin-only { display: none; }
         .admin-only.visible { display: block; }
         .admin-only-inline { display: none; }
         .admin-only-inline.visible { display: inline-block; }
-
         .sync-status {
             position: fixed;
             bottom: 16px;
@@ -745,16 +498,9 @@
             z-index: 100;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
-
         @media (min-width: 480px) {
-            .sync-status {
-                bottom: 20px;
-                right: 20px;
-                padding: 8px 16px;
-                font-size: 0.75rem;
-            }
+            .sync-status { bottom: 20px; right: 20px; padding: 8px 16px; font-size: 0.75rem; }
         }
-
         .badge-warning {
             background: #ffe0db;
             color: #e67e22;
@@ -764,13 +510,7 @@
             margin-left: 6px;
             white-space: nowrap;
         }
-
-        .result-count {
-            font-size: 0.8rem;
-            color: #7c8ba0;
-            margin-bottom: 12px;
-        }
-
+        .result-count { font-size: 0.8rem; color: #7c8ba0; margin-bottom: 12px; }
         .info-message {
             background: linear-gradient(135deg, #e3f2fd, #bbdef5);
             color: #1565c0;
@@ -780,7 +520,6 @@
             text-align: center;
             font-size: 0.8rem;
         }
-
         .filter-indicator {
             background: #eef2f5;
             border-radius: 20px;
@@ -790,7 +529,6 @@
             align-items: center;
             gap: 8px;
         }
-
         .clear-stats-filter {
             background: #7c8ba0;
             padding: 4px 10px;
@@ -799,14 +537,12 @@
             cursor: pointer;
             color: white;
         }
-
         .month-section {
             margin-bottom: 16px;
             border: 1px solid #e2edf2;
             border-radius: 16px;
             overflow: hidden;
         }
-
         .month-header {
             background: linear-gradient(135deg, #1f6e43, #2d8a55);
             color: white;
@@ -818,19 +554,9 @@
             align-items: center;
             font-size: 0.85rem;
         }
-
-        .month-header.collapsed {
-            background: #7c8ba0;
-        }
-
-        .month-content {
-            padding: 8px 0;
-        }
-
-        .month-content.collapsed {
-            display: none;
-        }
-
+        .month-header.collapsed { background: #7c8ba0; }
+        .month-content { padding: 8px 0; }
+        .month-content.collapsed { display: none; }
         .weekday-item {
             display: flex;
             flex-direction: column;
@@ -838,15 +564,9 @@
             padding: 12px 16px;
             border-bottom: 1px solid #f0f2f5;
         }
-
         @media (min-width: 480px) {
-            .weekday-item {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
+            .weekday-item { flex-direction: row; justify-content: space-between; align-items: center; }
         }
-
         .debtor-item {
             display: flex;
             justify-content: space-between;
@@ -854,36 +574,14 @@
             padding: 10px 0;
             border-bottom: 1px solid #e2edf2;
         }
-
-        .debtor-amount {
-            font-weight: 700;
-            color: #e67e22;
-        }
-
-        hr {
-            margin: 12px 0;
-            border: none;
-            border-top: 1px solid #e2edf2;
-        }
-
-        /* Touch-friendly button sizes */
-        button, .nav-btn, .filter-btn, .sort-btn, .page-btn, .year-filter {
-            min-height: 44px;
-        }
-
+        .debtor-amount { font-weight: 700; color: #e67e22; }
+        hr { margin: 12px 0; border: none; border-top: 1px solid #e2edf2; }
+        button, .nav-btn, .filter-btn, .sort-btn, .page-btn, .year-filter { min-height: 44px; }
         @media (max-width: 380px) {
-            .nav-btn {
-                font-size: 0.7rem;
-                padding: 8px 4px;
-            }
-            .stat-value {
-                font-size: 1.3rem;
-            }
-            .card {
-                padding: 16px 12px;
-            }
+            .nav-btn { font-size: 0.7rem; padding: 8px 4px; }
+            .stat-value { font-size: 1.3rem; }
+            .card { padding: 16px 12px; }
         }
-
         .admin-badge, .visitor-badge {
             padding: 8px 16px;
             border-radius: 40px;
@@ -892,17 +590,8 @@
             align-items: center;
             gap: 8px;
         }
-
-        .admin-badge {
-            background: linear-gradient(135deg, #1f6e43, #2d8a55);
-            color: white;
-        }
-
-        .visitor-badge {
-            background: linear-gradient(135deg, #7c8ba0, #95a5a6);
-            color: white;
-        }
-
+        .admin-badge { background: linear-gradient(135deg, #1f6e43, #2d8a55); color: white; }
+        .visitor-badge { background: linear-gradient(135deg, #7c8ba0, #95a5a6); color: white; }
         .logout-btn, .login-btn-header {
             padding: 8px 20px;
             border-radius: 40px;
@@ -910,19 +599,30 @@
             cursor: pointer;
             border: none;
         }
-
-        .logout-btn {
-            background: #e67e22;
+        .logout-btn { background: #e67e22; color: white; }
+        .login-btn-header { background: #1f6e43; color: white; }
+        .hidden { display: none !important; }
+        .toast-notification {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a2c3e;
             color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+            white-space: nowrap;
         }
-
-        .login-btn-header {
-            background: #1f6e43;
-            color: white;
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
         }
-
-        .hidden {
-            display: none !important;
+        .btn-loading {
+            opacity: 0.6;
+            cursor: wait !important;
         }
     </style>
 </head>
@@ -959,7 +659,6 @@
     <div id="members" class="page">
         <div class="card">
             <h2>👥 Membres</h2>
-            
             <div class="search-filter-bar">
                 <div class="search-box">
                     <input type="text" id="searchMemberInput" placeholder="Rechercher nom, prénom ou téléphone...">
@@ -969,12 +668,10 @@
                     <button id="SortZABtn" class="filter-btn">Z → A</button>
                 </div>
             </div>
-            
             <div id="membersListContainer">
                 <div id="membersList"><div class="text-center">Chargement...</div></div>
                 <div id="pagination" class="pagination"></div>
             </div>
-            
             <div id="addMemberForm" class="admin-only">
                 <div class="info-message">🔐 Mode Admin : Ajouter des membres</div>
                 <div class="form-row">
@@ -1009,23 +706,17 @@
     <div id="stats" class="page">
         <div class="card">
             <h2>📊 Statistiques</h2>
-            
             <div class="stats-filter-bar">
                 <button id="statsAllBtn" class="stats-filter-btn active">📅 Toutes</button>
                 <button id="statsYearBtn" class="stats-filter-btn">📆 Par année</button>
                 <button id="statsMonthBtn" class="stats-filter-btn">📅 Par mois</button>
-                <select id="statsYearSelect" class="stats-period-select" style="display: none;">
-                    <option value="">Année</option>
-                </select>
-                <select id="statsMonthSelect" class="stats-period-select" style="display: none;">
-                    <option value="">Mois</option>
-                </select>
+                <select id="statsYearSelect" class="stats-period-select" style="display: none;"><option value="">Année</option></select>
+                <select id="statsMonthSelect" class="stats-period-select" style="display: none;"><option value="">Mois</option></select>
                 <div id="statsFilterInfo" class="filter-indicator" style="display: none;">
                     <span id="statsFilterText"></span>
                     <span id="clearStatsFilter" class="clear-stats-filter">❌ Effacer</span>
                 </div>
             </div>
-            
             <div class="stats-search-bar">
                 <div class="stats-search-box">
                     <input type="text" id="statsSearchInput" placeholder="Rechercher un membre...">
@@ -1039,10 +730,8 @@
                     <button class="sort-btn" data-sort="unpaid_desc">❌ ↓</button>
                 </div>
             </div>
-            
             <div id="statsSummary"></div>
         </div>
-        
         <div class="card">
             <div class="ranking-container">
                 <div class="ranking-box">
@@ -1050,7 +739,6 @@
                     <div id="rankingStats" class="ranking-stats small-text"></div>
                     <div id="rankingList"></div>
                 </div>
-                
                 <div class="ranking-box">
                     <div class="ranking-title">📅 Dette par mois</div>
                     <select id="debtMonthSelect" style="width: 100%; padding: 10px; border-radius: 40px;">
@@ -1098,16 +786,32 @@
             icon.textContent = '👁️';
         }
     };
+    
+    function showToast(message, duration = 2000) {
+        const existingToast = document.querySelector('.toast-notification');
+        if(existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => { toast.remove(); }, duration);
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(error => console.log('ServiceWorker error:', error));
+        });
+    }
 </script>
 
 <script type="module">
-    // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-analytics.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
         apiKey: "AIzaSyDqsgtjEnmWoz_Udoh7pSLFv05nv52k7Vc",
         authDomain: "kognbi-df972.firebaseapp.com",
@@ -1118,7 +822,6 @@
         measurementId: "G-3TSD6RLKQN"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
@@ -1133,6 +836,7 @@
     let statsFilterType = "all", statsSelectedYear = null, statsSelectedMonth = null;
     let statsSearchTerm = "", statsSortType = "amount_desc", filteredRanking = [];
     let currentYearFilter = "all";
+    let isUpdating = false; // Empêcher les mises à jour multiples
     
     const ADMIN_UIDS = ["rcZsM94xMVMrZdtKvoWwGD8oKLm2", "8nB4yM0qR3sU9wX2zA6cD7eF1gH2iJ", "2cE6gI0kM4oQ8sU1wY5aB7dF9hJ3lN", "7dF9hJ3lN5pR1tV3xZ7bD1fH4jL6nP"];
 
@@ -1142,7 +846,7 @@
         document.querySelectorAll('.admin-only').forEach(el => {
             if (show) {
                 el.classList.add('visible');
-                el.style.display = 'block';
+                el.style.display = 'block';                    
             } else {
                 el.classList.remove('visible');
                 el.style.display = 'none';
@@ -1163,7 +867,7 @@
         if(unsubscribe) unsubscribe();
         const docRef = doc(db, "tontine", "sunu_nata_data");
         unsubscribe = onSnapshot(docRef, (docSnap) => {
-            if(docSnap.exists()) {
+            if(!isUpdating && docSnap.exists()) {
                 const data = docSnap.data();
                 members = data.members || [];
                 sessions = data.sessions || [];
@@ -1172,10 +876,11 @@
                 applyFiltersAndSort();
                 renderAll();
                 updateSyncStatus("✅ Données chargées");
-            } else if(!isAdmin) {
-                initializeDefaultData();
             }
-        }, (error) => updateSyncStatus("⚠️ Erreur"));
+        }, (error) => {
+            console.error("Firestore error:", error);
+            updateSyncStatus("⚠️ Erreur de connexion");
+        });
     }
     
     function applyFiltersAndSort() {
@@ -1197,10 +902,23 @@
     
     async function saveToFirebase() {
         if(!isAdmin) return;
+        isUpdating = true;
         try {
-            await setDoc(doc(db, "tontine", "sunu_nata_data"), { members, sessions, payments, lastUpdated: new Date().toISOString() });
+            await setDoc(doc(db, "tontine", "sunu_nata_data"), { 
+                members, 
+                sessions, 
+                payments, 
+                lastUpdated: new Date().toISOString() 
+            });
             updateSyncStatus("✅ Sauvegardé");
-        } catch(e) { updateSyncStatus("⚠️ Erreur"); }
+            showToast("✅ Données sauvegardées");
+        } catch(e) { 
+            console.error("Save error:", e);
+            updateSyncStatus("⚠️ Erreur");
+            showToast("❌ Erreur de sauvegarde", 3000);
+        } finally {
+            setTimeout(() => { isUpdating = false; }, 500);
+        }
     }
     
     function updateSyncStatus(msg) {
@@ -1235,8 +953,8 @@
         await saveToFirebase();
     }
     
-    function generateAllSessions() {
-        if(!isAdmin) return alert("Admin uniquement");
+    async function generateAllSessions() {
+        if(!isAdmin) { showToast("⚠️ Réservé aux administrateurs", 2000); return; }
         const thurs = getAllThursdays(new Date(2024,0,1), new Date(2031,11,31));
         let added = 0;
         for(let d of thurs) {
@@ -1251,26 +969,29 @@
             for(let s of sessions.filter(s => !payments.some(p => p.sessionId === s.id))) {
                 for(let m of members) payments.push({ id: `${m.id}_${s.id}`, memberId: m.id, sessionId: s.id, status: "unpaid", amount: FIXED_AMOUNT });
             }
-            saveToFirebase();
+            await saveToFirebase();
             renderAll();
-            alert(`${added} sessions ajoutées`);
-        } else alert("Déjà toutes présentes");
+            showToast(`✅ ${added} sessions ajoutées`, 2000);
+        } else {
+            showToast("ℹ️ Toutes les sessions sont déjà générées", 2000);
+        }
     }
     
     function addMember(nom, prenom, tel) {
-        if(!isAdmin) return alert("Admin uniquement");
-        if(!nom.trim() || !prenom.trim()) return alert("Nom et prénom requis");
+        if(!isAdmin) { showToast("⚠️ Réservé aux administrateurs", 2000); return false; }
+        if(!nom.trim() || !prenom.trim()) { showToast("❌ Nom et prénom requis", 2000); return false; }
         const id = "m_" + Date.now();
         members.push({ id, nom: nom.trim(), prenom: prenom.trim(), telephone: tel.trim() || "" });
         for(let s of sessions) payments.push({ id: `${id}_${s.id}`, memberId: id, sessionId: s.id, status: "unpaid", amount: FIXED_AMOUNT });
         saveToFirebase();
         applyFiltersAndSort();
         renderAll();
+        showToast(`✅ Membre ${prenom} ${nom} ajouté`, 2000);
         return true;
     }
     
     function deleteMember(id) {
-        if(!isAdmin) return;
+        if(!isAdmin) { showToast("⚠️ Réservé aux administrateurs", 2000); return; }
         const m = members.find(m => m.id === id);
         if(m && confirm(`Supprimer ${m.prenom} ${m.nom} ?`)) {
             members = members.filter(m => m.id !== id);
@@ -1278,13 +999,35 @@
             saveToFirebase();
             applyFiltersAndSort();
             renderAll();
+            showToast(`🗑️ Membre supprimé`, 2000);
         }
     }
     
-    function setPaymentStatus(memberId, sessionId, status) {
-        if(!isAdmin) return;
-        let p = payments.find(p => p.memberId === memberId && p.sessionId === sessionId);
-        if(p) { p.status = status; saveToFirebase(); renderAll(); }
+    async function setPaymentStatus(memberId, sessionId, status) {
+        if(!isAdmin) { showToast("⚠️ Réservé aux administrateurs", 2000); return; }
+        
+        // Désactiver temporairement le bouton pour éviter les doubles clics
+        const buttons = document.querySelectorAll(`.btn-paid[data-member="${memberId}"][data-session="${sessionId}"], .btn-unpaid[data-member="${memberId}"][data-session="${sessionId}"]`);
+        buttons.forEach(btn => { btn.disabled = true; btn.classList.add('btn-loading'); });
+        
+        try {
+            const paymentIndex = payments.findIndex(p => p.memberId === memberId && p.sessionId === sessionId);
+            if(paymentIndex !== -1) {
+                payments[paymentIndex].status = status;
+                await saveToFirebase();
+                renderAll();
+                const statusText = status === "paid" ? "payé ✅" : "non payé ❌";
+                showToast(`Statut mis à jour: ${statusText}`, 1500);
+            }
+        } catch(error) {
+            console.error("Erreur lors de la mise à jour:", error);
+            showToast("❌ Erreur lors de la mise à jour", 3000);
+        } finally {
+            // Réactiver les boutons
+            setTimeout(() => {
+                buttons.forEach(btn => { btn.disabled = false; btn.classList.remove('btn-loading'); });
+            }, 500);
+        }
     }
     
     function getMemberStats(mid) {
@@ -1475,7 +1218,6 @@
     }
     
     function renderStatsPage() {
-        let stats = getFilteredStats();
         let ranking = getFilteredRanking();
         let periodLabel = "";
         if(statsFilterType === "year" && statsSelectedYear) periodLabel = `<div class="small-text text-center" style="background:#eef2f5;padding:8px;border-radius:12px;margin-bottom:12px;">📆 Année ${statsSelectedYear}</div>`;
@@ -1553,7 +1295,7 @@
     
     function resetStatsFilter() { statsFilterType = "all"; statsSelectedYear = null; statsSelectedMonth = null; updateStatsFilterUI(); renderStatsPage(); }
     function updateSortButtonsUI() { document.querySelectorAll('.sort-btn').forEach(b => { b.classList.remove('active'); if(b.dataset.sort === statsSortType) b.classList.add('active'); }); }
-    function exportToPDF() { alert("Fonction PDF disponible - version mobile optimisée"); }
+    function exportToPDF() { showToast("📄 Fonction PDF bientôt disponible", 2000); }
     function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m) { if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; return m; }); }
     
     // Navigation
@@ -1601,9 +1343,10 @@
             let uc = await signInWithEmailAndPassword(auth, email, pwd);
             if(!ADMIN_UIDS.includes(uc.user.uid)) { err.textContent = "❌ Pas admin"; await signOut(auth); return; }
             document.getElementById("loginModal").style.display = "none";
+            showToast("✅ Connexion réussie", 2000);
         } catch(e) { err.textContent = "❌ Email ou mot de passe incorrect"; }
     });
-    document.getElementById("logoutBtn")?.addEventListener("click", async () => { await signOut(auth); alert("Mode visiteur"); });
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => { await signOut(auth); showToast("👋 Déconnexion - Mode visiteur", 2000); });
     
     // Event listeners
     document.getElementById("statsAllBtn")?.addEventListener("click", () => resetStatsFilter());
@@ -1619,6 +1362,5 @@
     document.getElementById("generateSessionsBtn")?.addEventListener("click", generateAllSessions);
     document.getElementById("exportAllPdfBtn")?.addEventListener("click", exportToPDF);
 </script>
-
 </body>
 </html>
